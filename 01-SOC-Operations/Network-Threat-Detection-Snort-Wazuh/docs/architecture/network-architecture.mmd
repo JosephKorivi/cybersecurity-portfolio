@@ -4,22 +4,22 @@ flowchart TB
         K["Kali Linux<br/>192.168.14.131<br/>Security Testing"]
         M["Metasploitable<br/>192.168.14.139<br/>Vulnerable Target"]
         W["Windows 10<br/>192.168.14.135<br/>Sysmon + Security Logs"]
-        U["Ubuntu Server<br/>192.168.14.138"]
+        U["Ubuntu Server<br/>192.168.14.138<br/>Snort + Wazuh"]
     end
 
     K -->|"Nmap / Test Traffic"| M
     K -->|"Authentication Tests"| W
     M -->|"Syslog UDP 514"| U
-    W -->|"Wazuh Agent"| U
+    W -->|"Wazuh Agent<br/>Security + Sysmon Events"| U
 
     subgraph MON["Ubuntu Security Monitoring"]
         S["Snort 3<br/>Network Intrusion Detection"]
-        WM["Wazuh Manager"]
-        I["Wazuh Indexer"]
-        D["Wazuh Dashboard"]
+        WM["Wazuh Manager<br/>Event Analysis + Rules"]
+        I["Wazuh Indexer<br/>Alert Storage"]
+        D["Wazuh Dashboard<br/>Investigation Interface"]
     end
 
-    U --> S
-    S -->|"JSON Alerts"| WM
+    U -->|"Network Traffic Monitoring<br/>ens33"| S
+    S -->|"JSON Alerts<br/>Local Collection"| WM
     WM --> I
     I --> D
